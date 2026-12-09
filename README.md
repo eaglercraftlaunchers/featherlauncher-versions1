@@ -44,3 +44,4 @@ Each folder holds one single-file offline build at `<folder>/index.html`. Source
 | `rd-132328-wasm-offline` | 1 MB |
 | `rd-160052-wasm` | 1 MB |
 | `rd-161348-wasm` | 1 MB |
+| `eaglerforge-1.12.2-wasm` | 26 MB |
