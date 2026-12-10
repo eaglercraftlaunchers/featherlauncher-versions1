@@ -46,3 +46,4 @@ Each folder holds one single-file offline build at `<folder>/index.html`. Source
 | `rd-161348-wasm` | 1 MB |
 | `eaglerforge-1.12.2-wasm` | 26 MB |
 | `oneclient-26.2` | 140 MB (in 5 parts, joined in the browser) — OneClient 26.2 unofficial port by the Chromium Client team (https://chromiumclient.com), hosted with their permission |
+| `lunar-26.2` | 43 MB — Lunar 26.2 unofficial port by the Chromium Client team (https://chromiumclient.com), hosted with their permission |
