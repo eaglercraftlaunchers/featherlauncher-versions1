@@ -48,3 +48,4 @@ Each folder holds one single-file offline build at `<folder>/index.html`. Source
 | `oneclient-26.2` | 140 MB (in 5 parts, joined in the browser) — OneClient 26.2 unofficial port by the Chromium Client team (https://chromiumclient.com), hosted with their permission |
 | `lunar-26.2` | 43 MB — Lunar 26.2 unofficial port by the Chromium Client team (https://chromiumclient.com), hosted with their permission |
 | `dawn-26.2` | 67 MB — Dawn 26.2 unofficial port by the Chromium Client team (https://chromiumclient.com), hosted with their permission |
+| `solix-1.14.4-wasm` | 37 MB — SolixClient v0.3 beta (Eaglercraft 1.14.4, for SolixiteMC); boot screen rebuilt from a saved page, auto-join added |
