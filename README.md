@@ -49,3 +49,6 @@ Each folder holds one single-file offline build at `<folder>/index.html`. Source
 | `lunar-26.2` | 43 MB — Lunar 26.2 unofficial port by the Chromium Client team (https://chromiumclient.com), hosted with their permission |
 | `dawn-26.2` | 67 MB — Dawn 26.2 unofficial port by the Chromium Client team (https://chromiumclient.com), hosted with their permission |
 | `solix-1.14.4-wasm` | 37 MB — SolixClient v0.3 beta (Eaglercraft 1.14.4, for SolixiteMC); boot screen rebuilt from a saved page, auto-join added |
+| `updraft-1.14.4-wasm` | 48 MB — Updraft Client 1.14.4 BETA (u1 pre-release) by UpdraftStudios; auto-join and launcher username added |
+
+1.14.4 clients (`solix-1.14.4-wasm`, `updraft-1.14.4-wasm`) also carry `/*feather-profile114*/`, added by FeatherLauncher's `scripts/add-profile-sync-114.py`: it writes the launcher username into the game's settings before it starts.
