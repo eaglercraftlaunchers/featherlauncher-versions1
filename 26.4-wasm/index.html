@@ -1335,6 +1335,36 @@ Z12aSGrXHoYwXux247w3UelvBftWMZo0Wlbr3iVBUh8E3CfkL+41ZHFc3Qbaqn8YqSFHaWIH21A2KQEL
 		};
 		// Feather Launcher: ?joinServer=wss://... in the address joins that server when the game starts.
 		/*feather-join*/ (function () { try { var j = new URLSearchParams(location.search).get("joinServer"); if (j && /^wss?:\/\//i.test(j)) window.eaglercraftXOpts.joinServer = j; } catch (e) {} })();
+		// Feather Launcher: 26.4 keeps its profile and settings under its own name. The EaglercraftX 1.8.8 clients
+		// served from the same site use "_eaglercraftX" too, and 26.4 reading their 1.8.8 options.txt crashed at
+		// start ("TypeToken isn't parameterized"). The first start copies an existing 26.x profile and options over.
+		/*feather-ns*/ window.__featherNsReady = (function () {
+			var NS = "_eaglercraft26", OLD = "_eaglercraftX";
+			window.eaglercraftXOpts.localStorageNamespace = NS;
+			var ls; try { ls = window.localStorage; if (!ls || ls.getItem(NS + ".moved")) return null; } catch (e) { return null; }
+			function done() { try { ls.setItem(NS + ".moved", "1"); } catch (e) {} }
+			try {
+				// 26.x keeps the profile as plain NBT; the 1.8.8 clients gzip theirs (base64 "H4sI").
+				var p = ls.getItem(OLD + ".p");
+				if (p && ls.getItem(NS + ".p") === null && p.slice(0, 4) !== "H4sI") ls.setItem(NS + ".p", p);
+				var u = ls.getItem(OLD + ".username");
+				if (u && ls.getItem(NS + ".username") === null) ls.setItem(NS + ".username", u);
+				var g = ls.getItem(OLD + ".g");
+				if (!g || ls.getItem(NS + ".g") !== null || typeof DecompressionStream !== "function") { done(); return null; }
+				// Only options a 26.x client wrote ("version:" 4000 or newer) are copied, never the 1.8.8 ones.
+				var bin = atob(g), bytes = new Uint8Array(bin.length);
+				for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+				var text = bytes[0] === 0x1f && bytes[1] === 0x8b
+					? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+					: Promise.resolve(new TextDecoder().decode(bytes));
+				var wait = text.then(function (t) {
+					var m = /^version:(\d+)/m.exec(t);
+					if (m && +m[1] >= 4000 && ls.getItem(NS + ".g") === null) ls.setItem(NS + ".g", g);
+				}).catch(function () {}).then(done);
+				// never hold up the game for long
+				return Promise.race([wait, new Promise(function (ok) { setTimeout(ok, 3000); })]);
+			} catch (e) { done(); return null; }
+		})();
 
 
 		// Java updates the early boot UI and harness log.
@@ -1566,6 +1596,7 @@ var TeaVM=TeaVM||{};TeaVM.wasmGC=TeaVM.wasmGC||(()=>{let n=new Map;let e=null;le
 	<script type="module">
 		(async () => {
 			try {
+				try { await window.__featherNsReady; } catch (e) {}
 				window.__eagPrepareInlineAssets();
 				// Compile once so worker instances can reuse the module.
 				let tv;
